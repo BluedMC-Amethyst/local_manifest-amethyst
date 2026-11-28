@@ -5,8 +5,8 @@ module that has source, and the DTB/DTBO all built from source:
 
 | Manifest | Projects |
 |---|---|
-| `amethyst.xml` | Device (`seventeen-oss`), vendor, hardware, sepolicy, MiuiCamera, ViPER4AndroidFX, LunarisDolby |
-| `amethyst-kernel.xml` | Kernel, clang r487747c, Xiaomi's flourite DT and module sources, and the SM7635 modules from LineageOS's Fairphone (Gen. 6) tree |
+| `amethyst.xml` | Device, vendor, hardware, sepolicy, MiuiCamera, ViPER4AndroidFX, LunarisDolby |
+| `amethyst-kernel.xml` | `android_kernel_xiaomi_sm7635` (kernel), `-devicetrees` (DTB/DTBO, matched to stock) and `-modules` (LineageOS FP6's SM7635 modules, Xiaomi's flourite audio/display/camera/wlan, and the amethyst-only drivers) |
 
 Clone this branch into `.repo/local_manifests` inside your ROM source tree:
 ```bash
@@ -21,12 +21,17 @@ breakfast amethyst userdebug
 m bacon
 ```
 
-`source build/envsetup.sh` reassembles clang's `bin/clang-17` the first time it
-runs ("including vendor/xiaomi/amethyst-clang/vendorsetup.sh").
+**Compiler.** The current 6.1.68 kernel needs clang r487747c, which is not
+part of LineageOS. Until the kernel moves to the Fairphone (Gen. 6) base and
+LineageOS's own clang, the device tree builds the source kernel only when
+`prebuilts/clang/kernel/linux-x86/clang-r487747c` is installed (it comes from
+AOSP's `platform/prebuilts/clang/host/linux-x86`, `android14-release`).
+Without it, the build uses the stock kernel.
 
 Delete `amethyst-kernel.xml` to build with the stock prebuilt kernel. The
 device tree detects that the kernel is missing and falls back to stock.
 To choose explicitly, pass `TARGET_BUILD_KERNEL_FROM_SOURCE=true` or `false`.
 
 The source kernel has not been validated on hardware yet. The `seventeen`
-and `seventeen-miuicamera` branches stay on the stock kernel.
+and `seventeen-miuicamera` branches leave out `amethyst-kernel.xml` and so
+stay on the stock kernel.

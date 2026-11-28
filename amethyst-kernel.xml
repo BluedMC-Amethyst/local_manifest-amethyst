@@ -1,68 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <manifest>
-  <!-- Everything the amethyst kernel, its modules and the DTB/DTBO are built
-       from. device/xiaomi/amethyst (seventeen-oss) builds from these when
-       kernel/xiaomi/amethyst is present and falls back to the stock prebuilt
-       kernel otherwise.
-         kernel/xiaomi/amethyst                kernel (dts/vendor -> qcom/proprietary)
-         kernel/xiaomi/qcom/proprietary/*      Xiaomi's flourite DT sources
-         kernel/xiaomi/sm7635-modules          TARGET_KERNEL_EXT_MODULE_ROOT
-         prebuilts/clang/kernel/linux-x86/clang-r487747c -->
+  <!-- amethyst kernel, device trees and modules, in the LineageOS kernel
+       layout. device/xiaomi/amethyst (seventeen-oss) builds from these when
+       they and clang r487747c are present, and uses the stock prebuilt
+       kernel otherwise. -->
   <remote name="bluedmc-kernel" fetch="https://github.com/BluedMC-Amethyst/" />
 
-  <project name="device_xiaomi_amethyst_kernel_oss" path="kernel/xiaomi/amethyst"
-           remote="bluedmc-kernel" revision="integ/reconstruction" clone-depth="1">
-    <linkfile src="techpack/amethyst/aw882xx" dest="kernel/xiaomi/sm7635-modules/xiaomi/aw882xx" />
-    <linkfile src="techpack/amethyst/focaltech_touch" dest="kernel/xiaomi/sm7635-modules/xiaomi/focaltech_touch" />
-    <linkfile src="techpack/amethyst/mi_thermal_interface" dest="kernel/xiaomi/sm7635-modules/xiaomi/mi_thermal_interface" />
-    <linkfile src="techpack/amethyst/miev" dest="kernel/xiaomi/sm7635-modules/xiaomi/miev" />
-    <linkfile src="techpack/amethyst/st-ese" dest="kernel/xiaomi/sm7635-modules/xiaomi/st-ese" />
-    <linkfile src="techpack/amethyst/st-nfc" dest="kernel/xiaomi/sm7635-modules/xiaomi/st-nfc" />
-    <linkfile src="techpack/amethyst/swinfo" dest="kernel/xiaomi/sm7635-modules/xiaomi/swinfo" />
-  </project>
-
-  <!-- clang 17.0.2, which 6.1.68 and Xiaomi's modules need. vendorsetup.sh
-       reassembles bin/clang-17, which is split for GitHub's file size limit. -->
-  <project name="prebuilts_clang_kernel_linux-x86_clang-r487747c"
-           path="prebuilts/clang/kernel/linux-x86/clang-r487747c"
-           remote="bluedmc-kernel" revision="seventeen" clone-depth="1">
-    <linkfile src="vendorsetup.sh" dest="vendor/xiaomi/amethyst-clang/vendorsetup.sh" />
-  </project>
-
-  <!-- Xiaomi's flourite (SM7635/volcano) DT and module releases, with the
-       LineageOS build fixes. -->
-  <project name="kernel_devicetree" path="kernel/xiaomi/qcom/proprietary/devicetree"
+  <project name="android_kernel_xiaomi_sm7635" path="kernel/xiaomi/sm7635"
            remote="bluedmc-kernel" revision="seventeen" clone-depth="1" />
-  <project name="vendor_qcom_proprietary_display-devicetree" path="kernel/xiaomi/qcom/proprietary/display-devicetree"
+  <project name="android_kernel_xiaomi_sm7635-devicetrees" path="kernel/xiaomi/sm7635-devicetrees"
            remote="bluedmc-kernel" revision="seventeen" clone-depth="1" />
-  <project name="vendor_qcom_proprietary_camera-devicetree" path="kernel/xiaomi/qcom/proprietary/camera-devicetree"
+  <project name="android_kernel_xiaomi_sm7635-modules" path="kernel/xiaomi/sm7635-modules"
            remote="bluedmc-kernel" revision="seventeen" clone-depth="1" />
-  <project name="vendor_qcom_opensource_audio-kernel" path="kernel/xiaomi/sm7635-modules/qcom/opensource/audio-kernel"
-           remote="bluedmc-kernel" revision="seventeen" clone-depth="1" />
-  <project name="vendor_opensource_display-drivers" path="kernel/xiaomi/sm7635-modules/qcom/opensource/display-drivers"
-           remote="bluedmc-kernel" revision="seventeen" clone-depth="1" />
-  <project name="vendor_qcom_opensource_camera-kernel" path="kernel/xiaomi/sm7635-modules/qcom/opensource/camera-kernel"
-           remote="bluedmc-kernel" revision="seventeen" clone-depth="1" />
-  <project name="vendor_qcom_opensource_wlan" path="kernel/xiaomi/sm7635-modules/qcom/opensource/wlan"
-           remote="bluedmc-kernel" revision="seventeen" clone-depth="1" />
-
-  <!-- Qualcomm SM7635 modules Xiaomi did not publish, from LineageOS's
-       Fairphone (Gen. 6) modules (same SoC), linked into the module root. -->
-  <project name="android_kernel_fairphone_sm7635-modules" path="kernel/xiaomi/amethyst-qcom-modules"
-           remote="bluedmc-kernel" revision="seventeen" clone-depth="1">
-    <linkfile src="qcom/opensource/bt-kernel" dest="kernel/xiaomi/sm7635-modules/qcom/opensource/bt-kernel" />
-    <linkfile src="qcom/opensource/dataipa" dest="kernel/xiaomi/sm7635-modules/qcom/opensource/dataipa" />
-    <linkfile src="qcom/opensource/datarmnet" dest="kernel/xiaomi/sm7635-modules/qcom/opensource/datarmnet" />
-    <linkfile src="qcom/opensource/datarmnet-ext" dest="kernel/xiaomi/sm7635-modules/qcom/opensource/datarmnet-ext" />
-    <linkfile src="qcom/opensource/dsp-kernel" dest="kernel/xiaomi/sm7635-modules/qcom/opensource/dsp-kernel" />
-    <linkfile src="qcom/opensource/eva-kernel" dest="kernel/xiaomi/sm7635-modules/qcom/opensource/eva-kernel" />
-    <linkfile src="qcom/opensource/graphics-kernel" dest="kernel/xiaomi/sm7635-modules/qcom/opensource/graphics-kernel" />
-    <linkfile src="qcom/opensource/mm-drivers" dest="kernel/xiaomi/sm7635-modules/qcom/opensource/mm-drivers" />
-    <linkfile src="qcom/opensource/mm-sys-kernel" dest="kernel/xiaomi/sm7635-modules/qcom/opensource/mm-sys-kernel" />
-    <linkfile src="qcom/opensource/mmrm-driver" dest="kernel/xiaomi/sm7635-modules/qcom/opensource/mmrm-driver" />
-    <linkfile src="qcom/opensource/securemsm-kernel" dest="kernel/xiaomi/sm7635-modules/qcom/opensource/securemsm-kernel" />
-    <linkfile src="qcom/opensource/spu-kernel" dest="kernel/xiaomi/sm7635-modules/qcom/opensource/spu-kernel" />
-    <linkfile src="qcom/opensource/synx-kernel" dest="kernel/xiaomi/sm7635-modules/qcom/opensource/synx-kernel" />
-    <linkfile src="qcom/opensource/video-driver" dest="kernel/xiaomi/sm7635-modules/qcom/opensource/video-driver" />
-  </project>
 </manifest>

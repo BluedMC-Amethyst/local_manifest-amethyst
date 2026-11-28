@@ -5,7 +5,7 @@
   <project name="device_xiaomi_amethyst"
            path="device/xiaomi/amethyst"
            remote="bluedmc"
-           revision="seventeen-oss" />
+           revision="seventeen" />
 
   <project name="device_xiaomi_amethyst-kernel"
            path="device/xiaomi/amethyst-kernel"
