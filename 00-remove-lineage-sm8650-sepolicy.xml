@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <!-- LineageOS (lineage-24.0) ships device/qcom/sepolicy_vndr/sm8650 as
+       LineageOS/android_device_qcom_sepolicy_vndr (lineage-24.0-caf-sm8650).
+       amethyst.xml puts BluedMC's device_qcom_sepolicy_vndr (seventeen-sm8650) at
+       the same path, so drop LineageOS's copy first; without this,
+       repo sync fails with a duplicate path. -->
+  <remove-project path="device/qcom/sepolicy_vndr/sm8650" name="LineageOS/android_device_qcom_sepolicy_vndr" />
+</manifest>
