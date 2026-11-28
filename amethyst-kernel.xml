@@ -1,11 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <manifest>
-  <!-- amethyst kernel, device trees and modules, in the LineageOS kernel
-       layout. device/xiaomi/amethyst (seventeen-oss) builds from these when
-       they and clang r487747c are present, and uses the stock prebuilt
-       kernel otherwise. -->
+  <!-- The amethyst kernel, its device trees and its modules, in the
+       LineageOS layout. The kernel's seventeen branch serves both
+       LineageOS 23.2 (sixteen) and 24 (seventeen). device/xiaomi/amethyst
+       builds from these when they and the clang the kernel names
+       (scripts/amethyst-clang-version, r547379 in both LineageOS 23.2 and
+       24) are present, and falls back to the stock prebuilt kernel
+       otherwise. -->
   <remote name="bluedmc-kernel" fetch="https://github.com/BluedMC-Amethyst/" />
-
   <project name="android_kernel_xiaomi_sm7635" path="kernel/xiaomi/sm7635"
            remote="bluedmc-kernel" revision="seventeen" clone-depth="1" />
   <project name="android_kernel_xiaomi_sm7635-devicetrees" path="kernel/xiaomi/sm7635-devicetrees"
