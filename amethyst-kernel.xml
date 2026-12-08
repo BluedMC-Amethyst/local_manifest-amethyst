@@ -9,9 +9,9 @@
        otherwise. -->
   <remote name="bluedmc-kernel" fetch="https://github.com/BluedMC-Amethyst/" />
   <project name="android_kernel_xiaomi_sm7635" path="kernel/xiaomi/sm7635"
-           remote="bluedmc-kernel" revision="seventeen" clone-depth="1" />
+           remote="bluedmc-kernel" revision="android14-6.1" clone-depth="1" />
   <project name="android_kernel_xiaomi_sm7635-devicetrees" path="kernel/xiaomi/sm7635-devicetrees"
-           remote="bluedmc-kernel" revision="seventeen" clone-depth="1" />
+           remote="bluedmc-kernel" revision="android14-6.1" clone-depth="1" />
   <project name="android_kernel_xiaomi_sm7635-modules" path="kernel/xiaomi/sm7635-modules"
-           remote="bluedmc-kernel" revision="seventeen" clone-depth="1" />
+           remote="bluedmc-kernel" revision="android14-6.1" clone-depth="1" />
 </manifest>
